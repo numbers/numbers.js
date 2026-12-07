@@ -577,6 +577,23 @@ suite('numbers', function () {
     done();
   });
 
+  test('should preserve the input matrix when calculating its inverse', function (done) {
+    var input = [[0, 1], [1, 2]];
+    var firstRow = input[0];
+    var secondRow = input[1];
+    var expected = [[-2, 1], [1, 0]];
+    var inverse = matrix.inverse(input);
+
+    assert.deepEqual(inverse, expected);
+    assert.deepEqual(input, [[0, 1], [1, 2]]);
+    assert.strictEqual(input[0], firstRow);
+    assert.strictEqual(input[1], secondRow);
+    assert.notStrictEqual(inverse, input);
+    assert.deepEqual(matrix.multiply(input, inverse), matrix.identity(2));
+    assert.deepEqual(matrix.inverse(input), expected);
+    done();
+  });
+
   test('should reorder columns', function (done) {
     var m1 = [
       [1, 2, 3],
