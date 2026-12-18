@@ -124,6 +124,13 @@ suite('numbers', function () {
     done();
   });
 
+  test('covariance is unchanged by shifting samples far from zero', function () {
+    var x = [1000000001, 1000000002, 1000000003];
+    var y = [1000000003, 1000000002, 1000000001];
+    assert.strictEqual(statistic.covariance(x, y), -2 / 3);
+    assert.strictEqual(statistic.covariance(x, x), 2 / 3);
+  });
+
   test('should return covariance between two arrays', function (done) {
     var arr1 = [-5, -4, -1, 0, 5, 100];
     var arr2 = [-6, 5, 2, 5, 2, 6];
